@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@source "./main.tsx";
+body{background:#f5f6fa;color:#19253a;font:14px/1.5 system-ui,sans-serif}
+nav,main{width:min(1150px,93%);margin:auto}header{background:white;border-bottom:1px solid #e1e5ed}nav{padding:17px 0}nav b{font-size:21px;color:#49328b;letter-spacing:-.6px}
+main{padding:32px 0 60px}h1{font-size:clamp(25px,4vw,34px);font-weight:720;letter-spacing:-1.3px}h2{font-size:18px;font-weight:650}
+p,label,article{color:#566279}label{font-size:12px}section,article{border:1px solid #e2e6ef;background:white;border-radius:16px;padding:20px;min-width:0}section{margin-top:20px}article:nth-child(3){background:#31275c;color:#dad6ff}article:nth-child(3) strong{color:white}
+strong{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.7px;color:#19253a;overflow-wrap:anywhere;margin-top:5px}
+button,a,input,select{height:39px;display:flex;align-items:center;gap:8px;padding:0 13px;border:1px solid #d9deea;border-radius:9px;background:white;font-size:14px;color:#28334b;cursor:pointer;font-weight:530}
+input,select{margin-top:4px;max-width:240px}input[hidden]{display:none}button:hover,a:hover{background:#f1effb}.primary,button[aria-pressed=true],.primary:hover{background:#6043bd;color:white;border-color:#6043bd}button:disabled{opacity:.55;cursor:default}
+.tag{color:#49328b;background:#ece7fc;padding:4px 10px;border-radius:9px;overflow-wrap:anywhere}table{width:100%;white-space:nowrap;text-align:right}th,td{padding:12px 9px;border-bottom:1px solid #edf0f5}th{font-size:12px;color:#566279;background:#f7f8fb}td:first-child,th:first-child{text-align:left}td b{color:#423786}p[role=alert]{color:#9d302d;margin-top:10px}
+@media(max-width:640px){section,article{padding:12px}nav b{width:100%}button,a{padding:0 9px;font-size:13px}}
