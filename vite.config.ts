@@ -7,7 +7,7 @@ export default defineConfig(({mode})=>({
   plugins:[react(),tailwindcss(),{
     name:'source-entry',
     transformIndexHtml:{order:'pre',handler(html:string){
-      return html.replace('<link rel="stylesheet" href="./dashboard.css">','').replace('./dashboard.js','/main.tsx')
+      return html.replace('<link rel="stylesheet" href="./dashboard.css?v=2">','').replace('./dashboard.js?v=2','/main.tsx')
     }}
   }],
   define:{__PAGES__:JSON.stringify(mode==='pages')},

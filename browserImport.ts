@@ -1,5 +1,5 @@
 import Papa from 'papaparse'
-import {readSheet} from 'read-excel-file/browser'
+import {readSheet} from 'read-excel-file/universal-single-thread'
 import type {Row} from './metrics'
 
 const fields=['date','channel','campaign','spend','impressions','clicks','leads','revenue']
@@ -43,7 +43,7 @@ export async function browserRows(file?:File){
     return csvRows(await response.text())
   }
   if(/\.xlsx$/i.test(file.name)){
-    const table=await readSheet(file,1).catch(()=>{throw Error('Не удалось открыть Excel. Проверьте формат XLSX')})
+    const table=await readSheet(await file.arrayBuffer(),1).catch(()=>{throw Error('Не удалось открыть Excel. Проверьте формат XLSX')})
     return fromTable(table)
   }
   return csvRows(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))
