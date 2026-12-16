@@ -1,3 +1,5 @@
+import {browserRows} from './browserImport'
+declare const __PAGES__: boolean
 import {useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BarChart,Bar,ResponsiveContainer,XAxis,YAxis,Tooltip,CartesianGrid} from 'recharts'
@@ -19,6 +21,9 @@ function App(){
       if(f&&f.size>2000000)throw Error('Файл больше 2 МБ')
       const ext=f?.name.split('.').pop()?.toLowerCase()
       if(f&&ext!=='csv'&&ext!=='xlsx')throw Error('Выберите CSV или XLSX')
+      if(__PAGES__){
+        setRows(await browserRows(f));setFile(f?.name??'Демо');reset();return
+      }
       const res=await (f?fetch('/api/import/'+ext,{method:'POST',body:f}):fetch('/api/demo'))
       const data=await res.json()
       if(!res.ok)throw Error(data.detail)
@@ -38,11 +43,11 @@ function App(){
     a.download='DataGuard-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   return <><header><nav className="flex items-center gap-3 flex-wrap"><b className="flex gap-2 items-center mr-auto"><ChartNoAxesCombined/>DataGuard</b>
-    <a href="/api/template">Шаблон CSV</a><button disabled={busy} onClick={()=>load()}>Демо</button>
+    <a download="demo.csv" href={__PAGES__?"./demo.csv":"/api/template"}>Шаблон CSV</a><button disabled={busy} onClick={()=>load()}>Демо</button>
     <button disabled={busy} className="primary" onClick={()=>input.current?.click()}><Upload size={16}/>Загрузить файл</button>
     <input ref={input} type="file" hidden accept=".csv,.xlsx" onChange={e=>{const f=e.target.files?.[0];if(f)void load(f);e.target.value=''}}/></nav></header>
     <main><div className="flex items-center gap-3 flex-wrap"><h1>Эффективность рекламы</h1><span className="tag">{busy?'Загрузка…':file}</span></div>
-    <p>CSV или XLSX до 2 МБ · Расходы и выручка в рублях</p>
+    <p>CSV или XLSX до 2 МБ · Расходы и выручка в рублях{__PAGES__&&" · Файлы обрабатываются в браузере и не отправляются на сервер"}</p>
     {error&&<p role="alert">{error}. Данные на экране не изменились.</p>}
     <section className="flex flex-wrap gap-3 items-end">
     <label>Площадка<select value={channel} onChange={e=>setChannel(e.target.value)}><option value="">Все площадки</option>{Array.from(new Set(rows.map(r=>r.channel))).map(c=><option key={c}>{c}</option>)}</select></label>
